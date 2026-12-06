@@ -1,0 +1,2 @@
+import { LinkButton, Logo } from "@/components/ui";
+export default function Offline(){return <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-4 p-6"><Logo size={52} wordmark/><h1 className="display text-5xl">You&apos;re offline.</h1><p>Reconnect to open a page that has not loaded yet. Your saved device records stay in IndexedDB.</p><LinkButton href="/today" block>Try again</LinkButton></main>}

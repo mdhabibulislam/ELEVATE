@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+:root {
+  --background: 0 0% 3%;
+  --foreground: 0 0% 97%;
+  --primary: 18 100% 50%;
+  --primary-foreground: 0 0% 0%;
+  --muted: 0 0% 8%;
+  --muted-foreground: 0 0% 55%;
+  --border: 0 0% 14%;
+  --card: 0 0% 6%;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-border: hsl(var(--border));
+  --color-card: hsl(var(--card));
+  --color-success: #3fb27f;
+  --color-warning: #e0a82e;
+  --color-danger: #e5484d;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow), "Arial Narrow", sans-serif;
+  --radius-card: 14px;
+}
+
+html {
+  background: #080808;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  overscroll-behavior-y: none;
+}
+
+/* Typography roles */
+.display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.92;
+}
+.heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  line-height: 1;
+}
+.label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+.stat {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: hsl(var(--primary));
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+/* Long-form educational text: always Inter, comfortable measure */
+.prose-lesson {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.75;
+  color: hsl(0 0% 88%);
+  max-width: 68ch;
+}
+.prose-lesson p + p {
+  margin-top: 0.9em;
+}
+
+/* Glass navigation (top bar + bottom tab bar) */
+.glass-nav {
+  background: rgba(5, 5, 5, 0.75);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* Primary CTA with glow – reserved for the main action of a screen */
+.cta-primary {
+  background: #ff4d00;
+  color: #000;
+  box-shadow:
+    0 0 32px rgba(255, 77, 0, 0.4),
+    0 0 64px rgba(255, 77, 0, 0.15);
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.2s ease;
+}
+@media (hover: hover) {
+  .cta-primary:hover {
+    box-shadow:
+      0 0 48px rgba(255, 77, 0, 0.6),
+      0 0 96px rgba(255, 77, 0, 0.25);
+    transform: translateY(-2px);
+  }
+}
+.cta-primary:active {
+  transform: translateY(1px) scale(0.99);
+  box-shadow: 0 0 20px rgba(255, 77, 0, 0.35);
+}
+
+/* Static film grain: an inline SVG noise tile, no animation, no GPU compositing cost beyond one layer */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+}
+
+:focus-visible {
+  outline: 2px solid #ff4d00;
+  outline-offset: 2px;
+}
+
+input,
+select,
+textarea {
+  font-size: 16px; /* prevents iOS zoom on focus */
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+mark.hl {
+  background: rgba(255, 77, 0, 0.32);
+  color: inherit;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body,
+  html {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .stat {
+    color: #c23b00 !important;
+  }
+}
